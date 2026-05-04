@@ -1,0 +1,311 @@
+/* ============================================================
+   NAVBAR — Professional E-Commerce CSS
+   Theme : Luxury Clothing | Warm Brown Palette
+   Fonts : Cormorant Garamond (logo) + Jost (links)
+   Usage : import './Navbar.css'  inside your Navbar.jsx
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@200;300;400;500&display=swap');
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --brown-900 : #1C0E05;
+  --brown-700 : #3B1A0A;
+  --brown-500 : #6B3A20;
+  --brown-300 : #A06840;
+  --brown-100 : #C4956A;
+  --cream-100 : #F7F1E8;
+  --cream-200 : #EDE0CC;
+  --cream-300 : #D9C4AA;
+  --gold      : #C9A84C;
+  --gold-light: #E2C87E;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans : 'Jost', sans-serif;
+  --ease      : cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base reset scoped to nav ──────────────────────────────── */
+.nav,
+.nav *,
+.nav *::before,
+.nav *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   .nav  — the outer wrapper div
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 72px;
+  background: var(--cream-100);
+  border-bottom: 1px solid var(--cream-300);
+  box-shadow: 0 2px 20px rgba(28, 14, 5, 0.06);
+  transition:
+    background  0.35s var(--ease),
+    box-shadow  0.35s var(--ease);
+}
+
+/* ============================================================
+   .logo
+   ============================================================ */
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brown-900);
+  cursor: pointer;
+  user-select: none;
+  line-height: 1;
+  position: relative;
+  transition: color 0.25s var(--ease);
+}
+
+/* Decorative gold dot after logo */
+.logo::after {
+  content: '·';
+  color: var(--gold);
+  margin-left: 3px;
+  font-size: 2.2rem;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.logo:hover {
+  color: var(--brown-500);
+}
+
+/* ============================================================
+   ul  — link list container
+   ============================================================ */
+.nav ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 40px;
+}
+
+/* ============================================================
+   li  — Products · Contact · About · Ai
+   ============================================================ */
+.nav ul li {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown-500);
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.22s var(--ease);
+}
+
+/* Gold underline sweep */
+.nav ul li::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transition: width 0.3s var(--ease);
+}
+
+.nav ul li:hover {
+  color: var(--brown-900);
+}
+
+.nav ul li:hover::after {
+  width: 100%;
+}
+
+/* ============================================================
+   <Link>  — Home & Cart (react-router)
+   ============================================================ */
+.nav ul a {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--brown-500);
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 4px;
+  display: inline-block;
+  transition: color 0.22s var(--ease);
+}
+
+/* Gold underline sweep — same as li */
+.nav ul a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transition: width 0.3s var(--ease);
+}
+
+.nav ul a:hover {
+  color: var(--brown-900);
+}
+
+.nav ul a:hover::after {
+  width: 100%;
+}
+
+/* ── Home link — always looks "active" ─────────────────────── */
+.nav ul a[href="/"] {
+  color: var(--brown-900);
+  font-weight: 500;
+}
+
+.nav ul a[href="/"]::after {
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--brown-300), transparent);
+}
+
+/* ── Cart link — solid dark button ─────────────────────────── */
+.nav ul a[href="/cart"] {
+  background: var(--brown-900);
+  color: var(--cream-100);
+  padding: 9px 24px;
+  border: 1.5px solid var(--brown-900);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  overflow: hidden;
+  transition:
+    background 0.28s var(--ease),
+    color      0.28s var(--ease),
+    box-shadow 0.28s var(--ease),
+    transform  0.2s  var(--ease);
+}
+
+/* No underline for Cart */
+.nav ul a[href="/cart"]::after {
+  display: none;
+}
+
+/* Shimmer shine on hover */
+.nav ul a[href="/cart"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -80%;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(201, 168, 76, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.5s var(--ease);
+}
+
+.nav ul a[href="/cart"]:hover {
+  background: var(--brown-700);
+  color: var(--gold-light);
+  box-shadow: 0 6px 24px rgba(28, 14, 5, 0.24);
+  transform: translateY(-2px);
+}
+
+.nav ul a[href="/cart"]:hover::before {
+  left: 140%;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .nav {
+    padding: 0 32px;
+  }
+
+  .nav ul {
+    gap: 28px;
+  }
+}
+
+/* Mobile — horizontal scroll strip */
+@media (max-width: 700px) {
+  .nav {
+    flex-direction: column;
+    height: auto;
+    padding: 16px 20px 14px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .nav ul {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav ul li,
+  .nav ul a {
+    white-space: nowrap;
+    padding-left: 14px;
+    padding-right: 14px;
+    font-size: 0.68rem;
+  }
+
+  .nav ul a[href="/cart"] {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .logo {
+    font-size: 1.45rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .nav {
+    padding: 14px 14px 12px;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+    letter-spacing: 0.14em;
+  }
+
+  .nav ul li,
+  .nav ul a {
+    font-size: 0.63rem;
+    letter-spacing: 0.12em;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}

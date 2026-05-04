@@ -1,0 +1,92 @@
+/* ============================================================
+   NAVBAR2 — Centered Category Bar
+   Usage : import './Navbar2.css'  inside your Navbar2.jsx
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;400&display=swap');
+
+:root {
+  --brown-900 : #1C0E05;
+  --brown-500 : #6B3A20;
+  --brown-300 : #A06840;
+  --cream-100 : #F7F1E8;
+  --cream-300 : #D9C4AA;
+  --gold      : #C9A84C;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans : 'Jost', sans-serif;
+  --ease      : cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Wrapper ── */
+.collection-bar {
+  width: 100%;
+  background: var(--cream-100);
+  border-bottom: 1px solid var(--cream-300);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── h1 ── */
+.collection-bar h1 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brown-900);
+  line-height: 1;
+}
+
+/* ── ul ── */
+.collection-bar ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── li ── */
+.collection-bar ul li {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown-500);
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.22s var(--ease);
+}
+
+/* Gold underline on hover */
+.collection-bar ul li::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.28s var(--ease);
+}
+
+.collection-bar ul li:hover {
+  color: var(--brown-900);
+}
+
+.collection-bar ul li:hover::after,
+.collection-bar ul li.active::after {
+  width: 100%;
+}
+
+.collection-bar ul li.active {
+  color: var(--brown-900);
+  font-weight: 500;
+}

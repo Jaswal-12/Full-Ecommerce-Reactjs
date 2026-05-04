@@ -1,0 +1,330 @@
+/* ============================================================
+   FOOTER — CSS
+   Theme : Luxury Clothing | Warm Brown Palette
+   Usage : import './Footer.css'  inside your Footer.jsx
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap');
+
+:root {
+  --brown-900 : #1C0E05;
+  --brown-700 : #3B1A0A;
+  --brown-500 : #6B3A20;
+  --brown-300 : #A06840;
+  --brown-100 : #C4956A;
+  --cream-100 : #F7F1E8;
+  --cream-200 : #EDE0CC;
+  --cream-300 : #D9C4AA;
+  --gold      : #C9A84C;
+  --gold-light: #E2C87E;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans : 'Jost', sans-serif;
+  --ease      : cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   FOOTER WRAPPER
+   ============================================================ */
+.footer {
+  background: var(--brown-900);
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  font-family: var(--font-sans);
+}
+
+/* ============================================================
+   FOOTER CONTAINER — 4 columns
+   ============================================================ */
+.footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 80px 80px 60px;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1.5fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ============================================================
+   EACH SECTION
+   ============================================================ */
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Brand h2 ── */
+.footer-section h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-100);
+  margin-bottom: 18px;
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+}
+
+/* Gold dot after brand name */
+.footer-section h2::after {
+  content: '·';
+  color: var(--gold);
+  margin-left: 3px;
+  font-size: 2.2rem;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+/* Brand description */
+.footer-section p {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: var(--cream-300);
+  max-width: 280px;
+  margin-bottom: 0;
+}
+
+/* ── Column headings h3 ── */
+.footer-section h3 {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-section h3::after {
+  content: '';
+  flex: 1;
+  max-width: 32px;
+  height: 1px;
+  background: rgba(201, 168, 76, 0.4);
+}
+
+/* ── ul — link lists ── */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-section ul li {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--cream-300);
+  cursor: pointer;
+  position: relative;
+  padding-left: 0;
+  transition:
+    color       0.22s var(--ease),
+    padding-left 0.22s var(--ease);
+}
+
+.footer-section ul li::before {
+  content: '–';
+  position: absolute;
+  left: -14px;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.22s var(--ease);
+}
+
+.footer-section ul li:hover {
+  color: var(--cream-100);
+  padding-left: 14px;
+}
+
+.footer-section ul li:hover::before {
+  opacity: 1;
+}
+
+/* ── Subscribe section ── */
+
+/* The small "Get updates" paragraph in subscribe col */
+.footer-section:last-child p {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 300;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: var(--cream-300);
+  margin-bottom: 18px;
+  max-width: 100%;
+}
+
+/* Email input */
+.footer-section input[type="email"] {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(217, 196, 170, 0.2);
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--cream-100);
+  outline: none;
+  margin-bottom: 10px;
+  transition:
+    border-color 0.22s var(--ease),
+    box-shadow   0.22s var(--ease);
+}
+
+.footer-section input[type="email"]::placeholder {
+  color: rgba(217, 196, 170, 0.35);
+  letter-spacing: 0.1em;
+}
+
+.footer-section input[type="email"]:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+/* Subscribe button */
+.footer-section button {
+  width: 100%;
+  padding: 12px 0;
+  background: var(--gold);
+  color: var(--brown-900);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform  0.2s  var(--ease);
+}
+
+/* Shimmer on hover */
+.footer-section button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 55%; height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.5s var(--ease);
+}
+
+.footer-section button:hover {
+  background: var(--gold-light);
+  box-shadow: 0 6px 22px rgba(201, 168, 76, 0.3);
+  transform: translateY(-2px);
+}
+
+.footer-section button:hover::before {
+  left: 140%;
+}
+
+.footer-section button:active {
+  transform: scale(0.98);
+}
+
+/* ============================================================
+   FOOTER BOTTOM BAR
+   ============================================================ */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 22px 80px;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-bottom p {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: rgba(217, 196, 170, 0.4);
+  margin: 0;
+}
+
+/* ── Extra bottom text (Made in India badge) ── */
+.footer-bottom::after {
+  content: 'Made with ♥ in India';
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  color: rgba(201, 168, 76, 0.4);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 64px 48px 48px;
+  }
+  .footer-bottom {
+    padding: 20px 48px;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 48px 24px 36px;
+  }
+
+  .footer-section p {
+    max-width: 100%;
+  }
+
+  .footer-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 18px 24px;
+  }
+
+  .footer-bottom::after {
+    font-size: 0.58rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-container {
+    padding: 40px 16px 28px;
+  }
+
+  .footer-bottom {
+    padding: 16px 16px;
+  }
+}
